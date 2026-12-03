@@ -34,7 +34,7 @@ services:
 
   # paperless-ai service
   paperless-ai:
-    image: clusterzx/paperless-ai:4.8.4
+    image: clusterzx/paperless-ai:4.9.0
     container_name: paperless-ai
     hostname: paperless-ai
     restart: unless-stopped
