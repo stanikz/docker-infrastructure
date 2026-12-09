@@ -6,7 +6,7 @@ x-labels-backrest: &labels-backrest
 name: pangolin
 services:             #[Versions: 1.15.4 and 1.13.1 worked best on the VPS]
   pangolin:
-    image: fosrl/pangolin:1.27.2
+    image: fosrl/pangolin:1.28.2
     container_name: pangolin
     hostname: pangolin-vps
     restart: unless-stopped
@@ -64,7 +64,7 @@ services:             #[Versions: 1.15.4 and 1.13.1 worked best on the VPS]
 #    memswap_limit: 160m
 
   traefik:
-    image: traefik:v3.8.0
+    image: traefik:v3.8.1
     container_name: traefik
     restart: unless-stopped
     environment:
