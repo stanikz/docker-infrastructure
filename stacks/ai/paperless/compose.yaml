@@ -6,7 +6,7 @@ x-backrest-labels: &backrest-labels
 services:
   # paperless-ngx main service
   paperless:
-    image: ghcr.io/paperless-ngx/paperless-ngx:3.5.1
+    image: ghcr.io/paperless-ngx/paperless-ngx:3.6.0
     container_name: paperless-ngx
     hostname: paperless-ngx
     restart: unless-stopped
@@ -34,7 +34,7 @@ services:
 
   # paperless-ai service
   paperless-ai:
-    image: clusterzx/paperless-ai:4.9.3
+    image: clusterzx/paperless-ai:4.9.4
     container_name: paperless-ai
     hostname: paperless-ai
     restart: unless-stopped
