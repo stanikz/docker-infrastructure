@@ -20,7 +20,7 @@ x-aiostreams-base: &aiostreams-base
 services:
   aiostreams:
     <<: *aiostreams-base
-    image: ghcr.io/viren070/aiostreams:2026.12.10.0000-nightly
+    image: ghcr.io/viren070/aiostreams:2026.12.11.0225-nightly
     container_name: aiostreams-nightly
     hostname: aiostreams-nightly
     ports:
