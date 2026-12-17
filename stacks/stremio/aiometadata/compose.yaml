@@ -6,7 +6,7 @@ x-labels-backrest: &labels-backrest
 
 services:
   aiometadata:
-    image: ghcr.io/cedya77/aiometadata@sha256:544479afee6f68c27f864a0344a482b341637032d39e86ab3a2ce669cbeda0b6
+    image: ghcr.io/cedya77/aiometadata@sha256:8e0fc2ab30b14f7d19f8f18364b5b52ed1f6cb855661f17730db236534f40f0d
     container_name: aiometadata
     hostname: aiometadata
     restart: unless-stopped
