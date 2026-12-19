@@ -1,0 +1,32 @@
+services:
+  tuya-local-key:
+    image: ghcr.io/vineetchoudhary/tuya-local-key:v4.3
+    container_name: tuya-local-key
+    hostname: tuya-local-key
+    restart: unless-stopped
+    ports:
+      - 8000:8000
+    volumes:
+      - ${DOCKER_DATA}/tuya/data:/data
+    environment:
+      QR_SCHEME: smartlife
+      # Uncomment to disable saved device data and change history
+      # DEVICE_CACHE: "off"
+      # CHECK_FOR_UPDATES: "false"
+      # CHANGE_HISTORY: "off"
+      # HISTORY_RETENTION_DAYS: "90"
+      # LAN_SUBNET: 192.168.2.0/24
+      # Set both credentials to require login
+      # AUTH_USERNAME: admin
+      # AUTH_PASSWORD: change-me
+    networks:
+      - proxy-network
+    labels:
+      backrest.backup: "true"
+      backrest.priority: "low"
+      backrest.action: "none"
+
+networks:
+  proxy-network:
+    name: ${EXTERNAL_NETWORK_NAME:-proxy-network}
+    external: true
