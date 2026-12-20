@@ -1,6 +1,6 @@
 services:
   tuya-local-key:
-    image: ghcr.io/vineetchoudhary/tuya-local-key:4.3
+    image: ghcr.io/vineetchoudhary/tuya-local-key:4.4
     container_name: tuya-local-key
     hostname: tuya-local-key
     restart: unless-stopped
