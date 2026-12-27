@@ -1,0 +1,37 @@
+
+x-labels-backrest: &labels-backrest
+  backrest.backup: "true"
+  backrest.priority: "high"
+  backrest.action: "stop"
+  backrest.wait-time: "30"
+
+services:
+  aiomanager:
+    image: ghcr.io/sonicx161/aiomanager:v2.0.2
+    container_name: aiomanager
+    hostname: aiomanager
+    restart: unless-stopped
+    env_file:
+      - ${DOCKER_DATA}/aiomanager/.env
+    environment:
+      DB_TYPE: sqlite
+      DATABASE_URL: ""
+    ports:
+      - "1610:1610"
+    networks:
+      - proxy-network
+    volumes:
+      - ${DOCKER_DATA}/aiomanager/data:/app/data
+    healthcheck:
+      test: ["CMD", "/nodejs/bin/node", "server/healthcheck.js"]
+      interval: 1m
+      timeout: 10s
+      retries: 5
+      start_period: 15s
+    labels:
+      <<: *labels-backrest
+      
+networks:
+  proxy-network:
+    name: ${EXTERNAL_NETWORK_NAME:-proxy-network}
+    external: true
