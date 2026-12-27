@@ -7,7 +7,7 @@ x-labels-backrest: &labels-backrest
 
 services:
   aiomanager:
-    image: ghcr.io/sonicx161/aiomanager:v2.0.2
+    image: ghcr.io/sonicx161/aiomanager:2.0.2
     container_name: aiomanager
     hostname: aiomanager
     restart: unless-stopped
