@@ -6,12 +6,34 @@
 #  backrest.wait-time: "60"
 
 services:
+  mosquitto:
+    image: eclipse-mosquitto:2.1.4-alpine
+    container_name: mosquitto
+    hostname: mosquitto
+    restart: unless-stopped
+    stop_grace_period: 30s
+    environment:
+      TZ: ${TZ}
+    ports:
+      - "1883:1883"
+    networks:
+      - proxy-network
+    volumes:
+      - ${DOCKER_DATA}/mosquitto/config:/mosquitto/config
+      - ${DOCKER_DATA}/mosquitto/data:/mosquitto/data
+      - ${DOCKER_DATA}/mosquitto/log:/mosquitto/log
+#    labels:
+#      <<: *labels-backrest
+
   zigbee2mqtt:
     image: ghcr.io/koenkk/zigbee2mqtt:2.15.0
     container_name: zigbee2mqtt
     hostname: zigbee2mqtt
     restart: unless-stopped
     stop_grace_period: 60s
+    depends_on:
+      mosquitto:
+        condition: service_started
     environment:
       TZ: ${TZ}
     ports:
