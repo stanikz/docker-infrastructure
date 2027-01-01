@@ -1,0 +1,31 @@
+
+#x-labels-backrest: &labels-backrest
+#  backrest.backup: "true"
+#  backrest.priority: "high"
+#  backrest.action: "stop"
+#  backrest.wait-time: "60"
+
+services:
+  zigbee2mqtt:
+    image: ghcr.io/koenkk/zigbee2mqtt:2.15.0
+    container_name: zigbee2mqtt
+    hostname: zigbee2mqtt
+    restart: unless-stopped
+    stop_grace_period: 60s
+    environment:
+      TZ: ${TZ}
+    ports:
+      - "8080:8080"
+    networks:
+      - proxy-network
+    volumes:
+      - ${DOCKER_DATA}/zigbee2mqtt/data:/app/data
+    devices:
+      - /dev/serial/by-id/usb-Nabu_Casa_ZBT-2_B81F3FD14C88-if00:/dev/ttyACM0
+#    labels:
+#      <<: *labels-backrest
+
+networks:
+  proxy-network:
+    name: ${EXTERNAL_NETWORK_NAME:-proxy-network}
+    external: true
